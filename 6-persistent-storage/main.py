@@ -29,7 +29,7 @@ async def main_async():
 
     # ===== PART 3: Session Management - Find or Create =====
     # Check for existing sessions for this user
-    existing_sessions = session_service.list_sessions(
+    existing_sessions = await session_service.list_sessions(
         app_name=APP_NAME,
         user_id=USER_ID,
     )
@@ -37,7 +37,7 @@ async def main_async():
     # If there's an existing session, use it, otherwise create a new one
     if existing_sessions and len(existing_sessions.sessions) > 0:
         # Use the most recent session
-        SESSION_ID = existing_sessions.sessions[0].id
+        SESSION_ID = await existing_sessions.sessions[0].id
         print(f"Continuing existing session: {SESSION_ID}")
     else:
         # Create a new session with initial state
