@@ -6,8 +6,9 @@ from google.adk.models.lite_llm import LiteLlm
 
 # https://docs.litellm.ai/docs/providers/openrouter
 model = LiteLlm(
-    model="openrouter/openai/gpt-4.1",
-    api_key=os.getenv("OPENROUTER_API_KEY"),
+    model="openrouter/openai/gpt-4.1", # chose yours from : https://openrouter.ai/models?q=gpt-4.1
+    api_key=os.getenv("OPENROUTER_API_KEY"), # get your from : https://openrouter.ai/settings/keys
+    max_tokens=1000, # This request requires more credits, or fewer max_tokens. You requested up to 32768 tokens, but can only afford 5000 in openrouter's free trial
 )
 
 
